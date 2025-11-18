@@ -5,8 +5,8 @@ Only in repo/templates/base: alert_details.tmpl
 Only in repo/templates/base: disable_form_autofill.tmpl
 Only in repo/templates/base: footer.tmpl
 diff -u -r -P repo/templates/base/footer_content.tmpl run/custom/templates/base/footer_content.tmpl
---- repo/templates/base/footer_content.tmpl	2025-03-09 19:10:03.657603874 +0100
-+++ run/custom/templates/base/footer_content.tmpl	2025-09-18 11:57:14.580483678 +0200
+--- repo/templates/base/footer_content.tmpl	2025-11-18 13:16:39.167128241 +0100
++++ run/custom/templates/base/footer_content.tmpl	2025-11-18 13:16:55.053475383 +0100
 @@ -1,20 +1,7 @@
  <footer class="page-footer" role="group" aria-label="{{ctx.Locale.Tr "aria.footer"}}">
  	<div class="left-links" role="contentinfo" aria-label="{{ctx.Locale.Tr "aria.footer.software"}}">
@@ -42,8 +42,8 @@ diff -u -r -P repo/templates/base/footer_content.tmpl run/custom/templates/base/
  	</div>
  </footer>
 diff -u -r -P repo/templates/base/head.tmpl run/custom/templates/base/head.tmpl
---- repo/templates/base/head.tmpl	2025-06-20 23:38:50.915142504 +0200
-+++ run/custom/templates/base/head.tmpl	2025-09-18 11:59:15.233082136 +0200
+--- repo/templates/base/head.tmpl	2025-11-18 13:16:39.169114762 +0100
++++ run/custom/templates/base/head.tmpl	2025-11-18 13:17:36.358196726 +0100
 @@ -7,7 +7,7 @@
  	<meta name="author" content="{{if .Repository}}{{.Owner.Name}}{{else}}{{MetaAuthor}}{{end}}">
  	<meta name="description" content="{{if .Repository}}{{.Repository.Name}}{{if .Repository.Description}} - {{.Repository.Description}}{{end}}{{else}}{{MetaDescription}}{{end}}">
@@ -60,18 +60,18 @@ diff -u -r -P repo/templates/base/head.tmpl run/custom/templates/base/head.tmpl
 -	<link rel="icon" href="{{AssetUrlPrefix}}/img/favicon.svg" type="image/svg+xml">
 -	<link rel="alternate icon" href="{{AssetUrlPrefix}}/img/favicon.png" type="image/png">
 +	<link rel="icon" href="https://static.warpcs.org/i/w/favicons/git/favicon.png" type="image/png">
- 	{{template "base/head_script" .}}
  	{{template "base/head_opengraph" .}}
  	{{template "base/head_style" .}}
+ 	{{template "base/head_script" .}}
  	{{template "custom/header" .}}
 +<script src="/assets/custom/mirrorlink.js"></script>
  </head>
  <body hx-headers='{"x-csrf-token": "{{.CsrfToken}}"}' hx-swap="outerHTML" hx-ext="morph" hx-push-url="false">
  	{{template "custom/body_outer_pre" .}}
 diff -u -r -P repo/templates/base/head_navbar.tmpl run/custom/templates/base/head_navbar.tmpl
---- repo/templates/base/head_navbar.tmpl	2025-06-20 23:38:50.918608439 +0200
-+++ run/custom/templates/base/head_navbar.tmpl	2025-09-18 11:57:14.583227142 +0200
-@@ -10,7 +10,7 @@
+--- repo/templates/base/head_navbar.tmpl	2025-11-18 13:16:39.171268843 +0100
++++ run/custom/templates/base/head_navbar.tmpl	2025-11-18 13:17:13.287366039 +0100
+@@ -2,7 +2,7 @@
  	<div class="navbar-left">
  		<!-- the logo -->
  		<a class="item" id="navbar-logo" href="{{AppSubUrl}}/" aria-label="{{if .IsSigned}}{{ctx.Locale.Tr "dashboard"}}{{else}}{{ctx.Locale.Tr "home"}}{{end}}">
@@ -80,7 +80,7 @@ diff -u -r -P repo/templates/base/head_navbar.tmpl run/custom/templates/base/hea
  		</a>
  
  		<!-- mobile right menu, it must be here because in mobile view, each item is a flex column, the first item is a full row column -->
-@@ -57,10 +57,6 @@
+@@ -34,10 +34,6 @@
  		{{end}}
  
  		{{template "custom/extra_links" .}}
@@ -91,19 +91,8 @@ diff -u -r -P repo/templates/base/head_navbar.tmpl run/custom/templates/base/hea
  	</div>
  
  	<!-- the full dropdown menus -->
-@@ -156,10 +152,6 @@
- 						{{svg "octicon-tools"}}
- 						{{ctx.Locale.Tr "your_settings"}}
- 					</a>
--					<a class="item" target="_blank" rel="noopener noreferrer" href="https://docs.gitea.com">
--						{{svg "octicon-question"}}
--						{{ctx.Locale.Tr "help"}}
--					</a>
- 					{{if .IsAdmin}}
- 						<div class="divider"></div>
- 						<a class="{{if .PageIsAdmin}}active {{end}}item" href="{{AppSubUrl}}/-/admin">
-@@ -169,9 +161,9 @@
- 					{{end}}
+@@ -55,9 +51,9 @@
+ 					</div>
  
  					<div class="divider"></div>
 -					<a class="item link-action" href data-url="{{AppSubUrl}}/user/logout">
@@ -114,6 +103,18 @@ diff -u -r -P repo/templates/base/head_navbar.tmpl run/custom/templates/base/hea
  					</a>
  				</div><!-- end content avatar menu -->
  			</div><!-- end dropdown avatar menu -->
+@@ -115,10 +111,6 @@
+ 					<a class="{{if .PageIsUserSettings}}active {{end}}item" href="{{AppSubUrl}}/user/settings">
+ 						{{svg "octicon-tools"}}
+ 						{{ctx.Locale.Tr "your_settings"}}
+-					</a>
+-					<a class="item" target="_blank" rel="noopener noreferrer" href="https://docs.gitea.com">
+-						{{svg "octicon-question"}}
+-						{{ctx.Locale.Tr "help"}}
+ 					</a>
+ 					<div class="divider"></div>
+ 					<a class="item link-action" href data-url="{{AppSubUrl}}/user/logout">
+Only in repo/templates/base: head_navbar_icons.tmpl
 Only in repo/templates/base: head_opengraph.tmpl
 Only in repo/templates/base: head_script.tmpl
 Only in repo/templates/base: head_style.tmpl
@@ -124,8 +125,8 @@ Only in repo/templates: custom
 Only in repo/templates: devtest
 Only in repo/templates: explore
 diff -u -r -P repo/templates/home.tmpl run/custom/templates/home.tmpl
---- repo/templates/home.tmpl	2025-06-20 23:38:50.935265696 +0200
-+++ run/custom/templates/home.tmpl	2025-09-18 11:57:14.584160490 +0200
+--- repo/templates/home.tmpl	2025-11-18 13:16:39.220731691 +0100
++++ run/custom/templates/home.tmpl	2025-11-18 13:16:55.058894180 +0100
 @@ -1,51 +1,27 @@
  {{template "base/head" .}}
  <div role="main" aria-label="{{if .IsSigned}}{{ctx.Locale.Tr "dashboard"}}{{else}}{{ctx.Locale.Tr "home"}}{{end}}" class="page-content home">
@@ -217,8 +218,8 @@ Only in repo/templates/user/auth: forgot_passwd.tmpl
 Only in repo/templates/user/auth: grant.tmpl
 Only in repo/templates/user/auth: grant_error.tmpl
 diff -u -r -P repo/templates/user/auth/link_account.tmpl run/custom/templates/user/auth/link_account.tmpl
---- repo/templates/user/auth/link_account.tmpl	2025-03-09 19:10:04.010902382 +0100
-+++ run/custom/templates/user/auth/link_account.tmpl	2025-09-18 11:57:14.585063630 +0200
+--- repo/templates/user/auth/link_account.tmpl	2025-11-18 13:16:39.808762093 +0100
++++ run/custom/templates/user/auth/link_account.tmpl	2025-11-18 13:16:55.059830025 +0100
 @@ -4,29 +4,20 @@
  		<div class="overflow-menu-items tw-justify-center">
  			<!-- TODO handle .ShowRegistrationButton once other login bugs are fixed -->
@@ -257,8 +258,8 @@ Only in repo/templates/user/auth: prohibit_login.tmpl
 Only in repo/templates/user/auth: reset_passwd.tmpl
 Only in repo/templates/user/auth: signin.tmpl
 diff -u -r -P repo/templates/user/auth/signin_inner.tmpl run/custom/templates/user/auth/signin_inner.tmpl
---- repo/templates/user/auth/signin_inner.tmpl	2025-06-20 23:38:51.272938127 +0200
-+++ run/custom/templates/user/auth/signin_inner.tmpl	2025-09-18 11:57:14.585981978 +0200
+--- repo/templates/user/auth/signin_inner.tmpl	2025-11-18 13:16:39.817209608 +0100
++++ run/custom/templates/user/auth/signin_inner.tmpl	2025-11-18 13:16:55.060756849 +0100
 @@ -10,69 +10,10 @@
  		{{end}}
  	</h4>
@@ -346,8 +347,8 @@ Only in repo/templates/user: notification
 Only in repo/templates/user: overview
 Only in repo/templates/user: profile.tmpl
 diff -u -r -P repo/templates/user/settings/account.tmpl run/custom/templates/user/settings/account.tmpl
---- repo/templates/user/settings/account.tmpl	2025-06-20 23:38:51.303783040 +0200
-+++ run/custom/templates/user/settings/account.tmpl	2025-09-18 11:57:14.587037383 +0200
+--- repo/templates/user/settings/account.tmpl	2025-11-18 13:16:39.860440731 +0100
++++ run/custom/templates/user/settings/account.tmpl	2025-11-18 13:16:55.062107764 +0100
 @@ -4,35 +4,7 @@
  			{{ctx.Locale.Tr "settings.password"}}
  		</h4>
@@ -384,13 +385,13 @@ diff -u -r -P repo/templates/user/settings/account.tmpl run/custom/templates/use
 +			<a class="ui button" href="https://idp.warpcs.org/manage/account/password/">Change SSO password</a>
  		</div>
  
- 		{{if not (and ($.UserDisabledFeatures.Contains "manage_credentials") (not $.EnableNotifyMail))}}
+ 		{{if not ($.UserDisabledFeatures.Contains "manage_credentials")}}
 Only in repo/templates/user/settings: actions.tmpl
 Only in repo/templates/user/settings: appearance.tmpl
 Only in repo/templates/user/settings: applications.tmpl
 diff -u -r -P repo/templates/user/settings/applications_oauth2.tmpl run/custom/templates/user/settings/applications_oauth2.tmpl
---- repo/templates/user/settings/applications_oauth2.tmpl	2024-01-03 12:50:24.506934565 +0100
-+++ run/custom/templates/user/settings/applications_oauth2.tmpl	2025-09-18 11:57:14.587862046 +0200
+--- repo/templates/user/settings/applications_oauth2.tmpl	2025-11-18 13:16:39.865326257 +0100
++++ run/custom/templates/user/settings/applications_oauth2.tmpl	2025-11-18 13:16:55.063147925 +0100
 @@ -1,6 +1,11 @@
 +
 +{{if .IsAdmin}}
@@ -417,13 +418,14 @@ Only in repo/templates/user/settings: keys_ssh.tmpl
 Only in repo/templates/user/settings: layout_footer.tmpl
 Only in repo/templates/user/settings: layout_head.tmpl
 Only in repo/templates/user/settings: navbar.tmpl
+Only in repo/templates/user/settings: notifications.tmpl
 Only in repo/templates/user/settings: organization.tmpl
 Only in repo/templates/user/settings: packages.tmpl
 Only in repo/templates/user/settings: packages_cleanup_rules_edit.tmpl
 Only in repo/templates/user/settings: packages_cleanup_rules_preview.tmpl
 diff -u -r -P repo/templates/user/settings/profile.tmpl run/custom/templates/user/settings/profile.tmpl
---- repo/templates/user/settings/profile.tmpl	2025-06-20 23:38:51.311798898 +0200
-+++ run/custom/templates/user/settings/profile.tmpl	2025-09-18 11:57:14.588871581 +0200
+--- repo/templates/user/settings/profile.tmpl	2025-11-18 13:16:39.892570636 +0100
++++ run/custom/templates/user/settings/profile.tmpl	2025-11-18 13:16:55.064226846 +0100
 @@ -101,8 +101,9 @@
  			{{ctx.Locale.Tr "settings.avatar"}}
  		</h4>
@@ -439,8 +441,8 @@ diff -u -r -P repo/templates/user/settings/profile.tmpl run/custom/templates/use
 Only in repo/templates/user/settings: repos.tmpl
 Only in repo/templates/user/settings: runner_edit.tmpl
 diff -u -r -P repo/templates/user/settings/security/accountlinks.tmpl run/custom/templates/user/settings/security/accountlinks.tmpl
---- repo/templates/user/settings/security/accountlinks.tmpl	2024-01-03 12:50:24.531325417 +0100
-+++ run/custom/templates/user/settings/security/accountlinks.tmpl	2025-09-18 11:57:14.589727870 +0200
+--- repo/templates/user/settings/security/accountlinks.tmpl	2025-11-18 13:16:39.897413847 +0100
++++ run/custom/templates/user/settings/security/accountlinks.tmpl	2025-11-18 13:16:55.065192684 +0100
 @@ -2,22 +2,6 @@
  {{if or .AccountLinks .OrderedOAuth2Names}}
  <h4 class="ui top attached header">
@@ -490,8 +492,8 @@ diff -u -r -P repo/templates/user/settings/security/accountlinks.tmpl run/custom
  {{end}}
 Only in repo/templates/user/settings/security: openid.tmpl
 diff -u -r -P repo/templates/user/settings/security/security.tmpl run/custom/templates/user/settings/security/security.tmpl
---- repo/templates/user/settings/security/security.tmpl	2025-03-09 19:10:04.052235167 +0100
-+++ run/custom/templates/user/settings/security/security.tmpl	2025-09-18 11:57:14.590547812 +0200
+--- repo/templates/user/settings/security/security.tmpl	2025-11-18 13:16:39.900617159 +0100
++++ run/custom/templates/user/settings/security/security.tmpl	2025-11-18 13:16:55.065999435 +0100
 @@ -3,7 +3,6 @@
  	<div class="user-setting-content">
  		{{if not ($.UserDisabledFeatures.Contains "manage_mfa")}}
@@ -501,8 +503,8 @@ diff -u -r -P repo/templates/user/settings/security/security.tmpl run/custom/tem
  		{{if not ($.UserDisabledFeatures.Contains "manage_credentials")}}
  		{{template "user/settings/security/accountlinks" .}}
 diff -u -r -P repo/templates/user/settings/security/twofa.tmpl run/custom/templates/user/settings/security/twofa.tmpl
---- repo/templates/user/settings/security/twofa.tmpl	2025-01-03 16:28:50.302926545 +0100
-+++ run/custom/templates/user/settings/security/twofa.tmpl	2025-09-18 11:57:14.591433621 +0200
+--- repo/templates/user/settings/security/twofa.tmpl	2025-11-18 13:16:39.903085339 +0100
++++ run/custom/templates/user/settings/security/twofa.tmpl	2025-11-18 13:16:55.066864519 +0100
 @@ -3,35 +3,5 @@
  </h4>
  <div class="ui attached segment">
@@ -541,8 +543,8 @@ diff -u -r -P repo/templates/user/settings/security/twofa.tmpl run/custom/templa
 +	<p><a class="ui button" href="https://idp.warpcs.org/manage/account/2fa/">Two-Factor Authentication Settings</a></p>
  </div>
 diff -u -r -P repo/templates/user/settings/security/twofa_enroll.tmpl run/custom/templates/user/settings/security/twofa_enroll.tmpl
---- repo/templates/user/settings/security/twofa_enroll.tmpl	2024-01-03 12:50:24.536903162 +0100
-+++ run/custom/templates/user/settings/security/twofa_enroll.tmpl	2025-09-18 11:57:14.592259219 +0200
+--- repo/templates/user/settings/security/twofa_enroll.tmpl	2025-11-18 13:16:39.903803868 +0100
++++ run/custom/templates/user/settings/security/twofa_enroll.tmpl	2025-11-18 13:16:55.067722880 +0100
 @@ -1,25 +1,4 @@
  {{template "user/settings/layout_head" (dict "ctxData" . "pageClass" "user settings twofa")}}
 -	<div class="user-setting-content">
