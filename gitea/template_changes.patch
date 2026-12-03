@@ -5,8 +5,8 @@ Only in repo/templates/base: alert_details.tmpl
 Only in repo/templates/base: disable_form_autofill.tmpl
 Only in repo/templates/base: footer.tmpl
 diff -u -r -P repo/templates/base/footer_content.tmpl run/custom/templates/base/footer_content.tmpl
---- repo/templates/base/footer_content.tmpl	2026-06-25 11:52:54.063190367 +0200
-+++ run/custom/templates/base/footer_content.tmpl	2026-06-25 11:56:45.271772255 +0200
+--- repo/templates/base/footer_content.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/base/footer_content.tmpl	2026-12-03 16:56:18.918851898 +0100
 @@ -1,25 +1,7 @@
  <footer class="page-footer" role="group" aria-label="{{ctx.Locale.Tr "aria.footer"}}">
  	<div class="left-links" role="contentinfo" aria-label="{{ctx.Locale.Tr "aria.footer.software"}}">
@@ -47,18 +47,15 @@ diff -u -r -P repo/templates/base/footer_content.tmpl run/custom/templates/base/
  	</div>
  </footer>
 diff -u -r -P repo/templates/base/head.tmpl run/custom/templates/base/head.tmpl
---- repo/templates/base/head.tmpl	2026-06-25 11:52:54.065505935 +0200
-+++ run/custom/templates/base/head.tmpl	2026-06-25 11:57:49.361216029 +0200
-@@ -7,7 +7,7 @@
+--- repo/templates/base/head.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/base/head.tmpl	2026-12-03 17:12:45.357359105 +0100
+@@ -8,17 +8,17 @@
  	<meta name="author" content="{{if .Repository}}{{.Owner.Name}}{{else}}{{MetaAuthor}}{{end}}">
  	<meta name="description" content="{{if .Repository}}{{.Repository.Name}}{{if .Repository.Description}} - {{.Repository.Description}}{{end}}{{else}}{{MetaDescription}}{{end}}">
  	<meta name="keywords" content="{{MetaKeywords}}">
 -	<meta name="referrer" content="same-origin">{{/* required by: 1. "redirect_to" cookie; 2. cross-origin protection */}}
-+	<meta name="referrer" content="origin-when-cross-origin" />
- {{if .GoGetImport}}
- 	<meta name="go-import" content="{{.GoGetImport}} git {{.RepoCloneLink.HTTPS}}">
- 	<meta name="go-source" content="{{.GoGetImport}} _ {{.GoDocDirectory}} {{.GoDocFile}}">
-@@ -16,12 +16,12 @@
++	<meta name="referrer" content="origin-when-cross-origin" />{{/* required by: 1. "redirect_to" cookie; 2. cross-origin protection */}}
+ {{if and .EnableFeed .FeedURL}}
  	<link rel="alternate" type="application/atom+xml" title="" href="{{.FeedURL}}.atom">
  	<link rel="alternate" type="application/rss+xml" title="" href="{{.FeedURL}}.rss">
  {{end}}
@@ -71,12 +68,13 @@ diff -u -r -P repo/templates/base/head.tmpl run/custom/templates/base/head.tmpl
  	{{template "custom/header" .}}
 +<script src="/assets/custom/mirrorlink.js"></script>
  </head>
- <body hx-swap="outerHTML" hx-ext="morph" hx-push-url="false">
+ <body>
  	{{template "custom/body_outer_pre" .}}
 Only in repo/templates/base: head_banner.tmpl
+Only in repo/templates/base: head_impersonate_banner.tmpl
 diff -u -r -P repo/templates/base/head_navbar.tmpl run/custom/templates/base/head_navbar.tmpl
---- repo/templates/base/head_navbar.tmpl	2026-06-25 11:52:54.067797527 +0200
-+++ run/custom/templates/base/head_navbar.tmpl	2026-06-25 12:05:31.594371922 +0200
+--- repo/templates/base/head_navbar.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/base/head_navbar.tmpl	2026-12-03 16:56:18.921478551 +0100
 @@ -2,7 +2,7 @@
  	<div class="navbar-left">
  		<!-- the logo -->
@@ -143,8 +141,8 @@ Only in repo/templates: custom
 Only in repo/templates: devtest
 Only in repo/templates: explore
 diff -u -r -P repo/templates/home.tmpl run/custom/templates/home.tmpl
---- repo/templates/home.tmpl	2026-06-25 11:52:54.116755622 +0200
-+++ run/custom/templates/home.tmpl	2026-06-25 11:54:06.515517003 +0200
+--- repo/templates/home.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/home.tmpl	2026-12-03 17:16:05.689822330 +0100
 @@ -1,51 +1,27 @@
  {{template "base/head" .}}
  <div role="main" aria-label="{{if .IsSigned}}{{ctx.Locale.Tr "dashboard"}}{{else}}{{ctx.Locale.Tr "home_title"}}{{end}}" class="page-content home">
@@ -193,7 +191,7 @@ diff -u -r -P repo/templates/home.tmpl run/custom/templates/home.tmpl
 -				{{svg "octicon-code"}} {{ctx.Locale.Tr "startpage.license"}}
 -			</h1>
 -			<p class="large tw-text-balance">
--				{{ctx.Locale.Tr "startpage.license_desc" "https://code.gitea.io/gitea" "code.gitea.io/gitea" "https://github.com/go-gitea/gitea"}}
+-				{{ctx.Locale.Tr "startpage.license_desc" "https://gitea.dev" "gitea.dev" "https://github.com/go-gitea/gitea"}}
 -			</p>
 -		</div>
 -	</div>
@@ -237,20 +235,18 @@ Only in repo/templates/user/auth: forgot_passwd.tmpl
 Only in repo/templates/user/auth: grant.tmpl
 Only in repo/templates/user/auth: grant_error.tmpl
 diff -u -r -P repo/templates/user/auth/link_account.tmpl run/custom/templates/user/auth/link_account.tmpl
---- repo/templates/user/auth/link_account.tmpl	2026-06-25 11:52:54.622801683 +0200
-+++ run/custom/templates/user/auth/link_account.tmpl	2026-06-25 11:54:06.516372867 +0200
-@@ -4,29 +4,20 @@
- 		<div class="overflow-menu-items tw-justify-center">
+--- repo/templates/user/auth/link_account.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/auth/link_account.tmpl	2026-12-03 17:13:48.583656135 +0100
+@@ -4,27 +4,19 @@
+ 		<div class="overflow-menu-items tw-justify-center" data-global-init="initTabSwitcher">
  			<!-- TODO handle .ShowRegistrationButton once other login bugs are fixed -->
  			{{if not .AllowOnlyInternalRegistration}}
--				<a class="item {{if not .user_exists}}active{{end}}"
-+				<a class="item active"
- 					data-tab="auth-link-signup-tab">
+-				<a class="item {{if not .user_exists}}active{{end}}" data-tab="auth-link-signup-tab">
++				<a class="item active" data-tab="auth-link-signup-tab">
  					{{ctx.Locale.Tr "auth.oauth_signup_tab"}}
  				</a>
  			{{end}}
--			<a class="item {{if .user_exists}}active{{end}}"
--				data-tab="auth-link-signin-tab">
+-			<a class="item {{if .user_exists}}active{{end}}" data-tab="auth-link-signin-tab">
 -				{{ctx.Locale.Tr "auth.oauth_signin_tab"}}
 -			</a>
  		</div>
@@ -271,13 +267,12 @@ diff -u -r -P repo/templates/user/auth/link_account.tmpl run/custom/templates/us
  				</div>
  			</div>
  		</div>
-Only in repo/templates/user/auth: oidc_wellknown.tmpl
 Only in repo/templates/user/auth: prohibit_login.tmpl
 Only in repo/templates/user/auth: reset_passwd.tmpl
 Only in repo/templates/user/auth: signin.tmpl
 diff -u -r -P repo/templates/user/auth/signin_inner.tmpl run/custom/templates/user/auth/signin_inner.tmpl
---- repo/templates/user/auth/signin_inner.tmpl	2026-06-25 11:52:54.628365138 +0200
-+++ run/custom/templates/user/auth/signin_inner.tmpl	2026-06-25 12:00:24.021925461 +0200
+--- repo/templates/user/auth/signin_inner.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/auth/signin_inner.tmpl	2026-12-03 17:14:18.052250151 +0100
 @@ -10,67 +10,9 @@
  		{{end}}
  	</h4>
@@ -309,7 +304,7 @@ diff -u -r -P repo/templates/user/auth/signin_inner.tmpl run/custom/templates/us
 -			{{template "user/auth/captcha" .}}
 -
 -			<div class="field">
--				<button class="ui primary button tw-w-full" tabindex="3">
+-				<button type="submit" class="ui primary button tw-w-full" tabindex="3">
 -					{{if .LinkAccountMode}}
 -						{{ctx.Locale.Tr "auth.oauth_signin_submit"}}
 -					{{else}}
@@ -363,8 +358,8 @@ Only in repo/templates/user: notification
 Only in repo/templates/user: overview
 Only in repo/templates/user: profile.tmpl
 diff -u -r -P repo/templates/user/settings/account.tmpl run/custom/templates/user/settings/account.tmpl
---- repo/templates/user/settings/account.tmpl	2026-06-25 11:52:54.661893740 +0200
-+++ run/custom/templates/user/settings/account.tmpl	2026-06-25 12:02:14.571764748 +0200
+--- repo/templates/user/settings/account.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/settings/account.tmpl	2026-12-03 17:15:22.122237754 +0100
 @@ -4,34 +4,7 @@
  			{{ctx.Locale.Tr "settings.password"}}
  		</h4>
@@ -388,7 +383,7 @@ diff -u -r -P repo/templates/user/settings/account.tmpl run/custom/templates/use
 -				</div>
 -
 -				<div class="field">
--					<button class="ui primary button">{{ctx.Locale.Tr "settings.change_password"}}</button>
+-					<button type="submit" class="ui primary button">{{ctx.Locale.Tr "settings.change_password"}}</button>
 -					<a href="{{AppSubUrl}}/user/forgot_password?email={{.Email}}">{{ctx.Locale.Tr "auth.forgot_password"}}</a>
 -				</div>
 -			</form>
@@ -406,8 +401,8 @@ Only in repo/templates/user/settings: actions_general.tmpl
 Only in repo/templates/user/settings: appearance.tmpl
 Only in repo/templates/user/settings: applications.tmpl
 diff -u -r -P repo/templates/user/settings/applications_oauth2.tmpl run/custom/templates/user/settings/applications_oauth2.tmpl
---- repo/templates/user/settings/applications_oauth2.tmpl	2026-06-25 11:52:54.668073348 +0200
-+++ run/custom/templates/user/settings/applications_oauth2.tmpl	2026-06-25 11:54:06.520173026 +0200
+--- repo/templates/user/settings/applications_oauth2.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/settings/applications_oauth2.tmpl	2026-12-03 16:56:18.928348099 +0100
 @@ -1,6 +1,11 @@
 +
 +{{if .IsAdmin}}
@@ -423,6 +418,7 @@ diff -u -r -P repo/templates/user/settings/applications_oauth2.tmpl run/custom/t
 Only in repo/templates/user/settings: applications_oauth2_edit.tmpl
 Only in repo/templates/user/settings: applications_oauth2_edit_form.tmpl
 Only in repo/templates/user/settings: applications_oauth2_list.tmpl
+Only in repo/templates/user/settings: audit_logs.tmpl
 Only in repo/templates/user/settings: blocked_users.tmpl
 Only in repo/templates/user/settings: grants_oauth2.tmpl
 Only in repo/templates/user/settings: hook_new.tmpl
@@ -440,9 +436,9 @@ Only in repo/templates/user/settings: packages.tmpl
 Only in repo/templates/user/settings: packages_cleanup_rules_edit.tmpl
 Only in repo/templates/user/settings: packages_cleanup_rules_preview.tmpl
 diff -u -r -P repo/templates/user/settings/profile.tmpl run/custom/templates/user/settings/profile.tmpl
---- repo/templates/user/settings/profile.tmpl	2026-06-25 11:52:54.691069411 +0200
-+++ run/custom/templates/user/settings/profile.tmpl	2026-06-25 12:03:14.547583692 +0200
-@@ -100,7 +100,9 @@
+--- repo/templates/user/settings/profile.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/settings/profile.tmpl	2026-12-03 16:56:18.929357703 +0100
+@@ -98,7 +98,9 @@
  			{{ctx.Locale.Tr "settings.avatar"}}
  		</h4>
  		<div class="ui attached segment">
@@ -456,8 +452,8 @@ diff -u -r -P repo/templates/user/settings/profile.tmpl run/custom/templates/use
 Only in repo/templates/user/settings: repos.tmpl
 Only in repo/templates/user/settings: runner_edit.tmpl
 diff -u -r -P repo/templates/user/settings/security/accountlinks.tmpl run/custom/templates/user/settings/security/accountlinks.tmpl
---- repo/templates/user/settings/security/accountlinks.tmpl	2026-06-25 11:52:54.695547343 +0200
-+++ run/custom/templates/user/settings/security/accountlinks.tmpl	2026-06-25 12:00:53.622432011 +0200
+--- repo/templates/user/settings/security/accountlinks.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/settings/security/accountlinks.tmpl	2026-12-03 17:14:35.620456693 +0100
 @@ -2,22 +2,6 @@
  {{if or .AccountLinks .OrderedOAuth2Names}}
  <h4 class="ui top attached header">
@@ -484,8 +480,8 @@ diff -u -r -P repo/templates/user/settings/security/accountlinks.tmpl run/custom
 @@ -40,23 +24,9 @@
  					{{end}}
  				</div>
- 				<div class="flex-item-trailing">
--					<button class="ui red tiny button delete-button" data-modal-id="delete-account-link" data-url="{{AppSubUrl}}/user/settings/security/account_link" data-id="{{$loginSource.ID}}">
+ 				<div class="item-trailing">
+-					<button type="button" class="ui red tiny button link-action" data-modal-confirm="#delete-account-link" data-url="{{AppSubUrl}}/user/settings/security/account_link?id={{$loginSource.ID}}">
 -						{{ctx.Locale.Tr "settings.delete_key"}}
 -					</button>
  				</div>
@@ -493,7 +489,7 @@ diff -u -r -P repo/templates/user/settings/security/accountlinks.tmpl run/custom
  		{{end}}
 -	</div>
 -
--	<div class="ui g-modal-confirm delete modal" id="delete-account-link">
+-	<div class="ui small modal" id="delete-account-link">
 -		<div class="header">
 -			{{svg "octicon-trash"}}
 -			{{ctx.Locale.Tr "settings.remove_account_link"}}
@@ -507,8 +503,8 @@ diff -u -r -P repo/templates/user/settings/security/accountlinks.tmpl run/custom
  {{end}}
 Only in repo/templates/user/settings/security: openid.tmpl
 diff -u -r -P repo/templates/user/settings/security/security.tmpl run/custom/templates/user/settings/security/security.tmpl
---- repo/templates/user/settings/security/security.tmpl	2026-06-25 11:52:54.698945991 +0200
-+++ run/custom/templates/user/settings/security/security.tmpl	2026-06-25 11:54:06.524426723 +0200
+--- repo/templates/user/settings/security/security.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/settings/security/security.tmpl	2026-12-03 16:56:18.931606636 +0100
 @@ -3,7 +3,6 @@
  	<div class="user-setting-content">
  		{{if not ($.UserDisabledFeatures.Contains "manage_mfa")}}
@@ -518,8 +514,8 @@ diff -u -r -P repo/templates/user/settings/security/security.tmpl run/custom/tem
  		{{if not ($.UserDisabledFeatures.Contains "manage_credentials")}}
  		{{template "user/settings/security/accountlinks" .}}
 diff -u -r -P repo/templates/user/settings/security/twofa.tmpl run/custom/templates/user/settings/security/twofa.tmpl
---- repo/templates/user/settings/security/twofa.tmpl	2026-06-25 11:52:54.699414344 +0200
-+++ run/custom/templates/user/settings/security/twofa.tmpl	2026-06-25 12:01:22.133973474 +0200
+--- repo/templates/user/settings/security/twofa.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/settings/security/twofa.tmpl	2026-12-03 17:14:47.696495343 +0100
 @@ -3,33 +3,5 @@
  </h4>
  <div class="ui attached segment">
@@ -528,11 +524,11 @@ diff -u -r -P repo/templates/user/settings/security/twofa.tmpl run/custom/templa
 -	<p>{{ctx.Locale.Tr "settings.twofa_is_enrolled"}}</p>
 -	<form class="ui form" action="{{AppSubUrl}}/user/settings/security/two_factor/regenerate_scratch" method="post" enctype="multipart/form-data">
 -		<p>{{ctx.Locale.Tr "settings.regenerate_scratch_token_desc"}}</p>
--		<button class="ui primary button">{{ctx.Locale.Tr "settings.twofa_scratch_token_regenerate"}}</button>
+-		<button type="submit" class="ui primary button">{{ctx.Locale.Tr "settings.twofa_scratch_token_regenerate"}}</button>
 -	</form>
--	<form class="ui form" action="{{AppSubUrl}}/user/settings/security/two_factor/disable" method="post" enctype="multipart/form-data" id="disable-form">
+-	<form class="ui form form-fetch-action" action="{{AppSubUrl}}/user/settings/security/two_factor/disable" method="post">
 -		<p>{{ctx.Locale.Tr "settings.twofa_disable_note"}}</p>
--		<button class="ui red button delete-button" data-modal-id="disable-twofa" data-type="form" data-form="#disable-form">{{ctx.Locale.Tr "settings.twofa_disable"}}</button>
+-		<button type="submit" class="ui red button" data-modal-confirm="#disable-twofa">{{ctx.Locale.Tr "settings.twofa_disable"}}</button>
 -	</form>
 -	{{else}}
 -	{{/* The recovery tip is there as a means of encouraging a user to enroll */}}
@@ -543,7 +539,7 @@ diff -u -r -P repo/templates/user/settings/security/twofa.tmpl run/custom/templa
 -	</div>
 -	{{end}}
 -
--	<div class="ui g-modal-confirm delete modal" id="disable-twofa">
+-	<div class="ui small modal" id="disable-twofa">
 -		<div class="header">
 -			{{svg "octicon-trash"}}
 -			{{ctx.Locale.Tr "settings.twofa_disable"}}
@@ -556,10 +552,10 @@ diff -u -r -P repo/templates/user/settings/security/twofa.tmpl run/custom/templa
 +	<p><a class="ui button" href="https://idp.warpcs.org/manage/account/2fa/">Two-Factor Authentication Settings</a></p>
  </div>
 diff -u -r -P repo/templates/user/settings/security/twofa_enroll.tmpl run/custom/templates/user/settings/security/twofa_enroll.tmpl
---- repo/templates/user/settings/security/twofa_enroll.tmpl	2026-06-25 11:52:54.699889048 +0200
-+++ run/custom/templates/user/settings/security/twofa_enroll.tmpl	2026-06-25 12:01:47.092932068 +0200
+--- repo/templates/user/settings/security/twofa_enroll.tmpl	2026-11-15 19:39:36.000000000 +0100
++++ run/custom/templates/user/settings/security/twofa_enroll.tmpl	2026-12-03 17:14:58.021234803 +0100
 @@ -1,24 +1,4 @@
- {{template "user/settings/layout_head" (dict "ctxData" . "pageClass" "user settings twofa")}}
+ {{template "user/settings/layout_head" (dict "pageClass" "user settings twofa")}}
 -	<div class="user-setting-content">
 -		<h4 class="ui top attached header">
 -			{{ctx.Locale.Tr "settings.twofa_enroll"}}
@@ -576,7 +572,7 @@ diff -u -r -P repo/templates/user/settings/security/twofa_enroll.tmpl run/custom
 -				</div>
 -				<div class="inline field">
 -					<label></label>
--					<button class="ui primary button">{{ctx.Locale.Tr "auth.verify"}}</button>
+-					<button type="submit" class="ui primary button">{{ctx.Locale.Tr "auth.verify"}}</button>
 -				</div>
 -			</form>
 -		</div>
