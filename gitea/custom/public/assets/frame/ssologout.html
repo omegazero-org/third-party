@@ -27,7 +27,7 @@ window.addEventListener("DOMContentLoaded", () => {
 	xhr.addEventListener("error", () => {
 		post("error");
 	});
-	xhr.open("POST", "/user/logout");
+	xhr.open("GET", "/user/logout");
 	xhr.send();
 });
 
